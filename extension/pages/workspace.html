@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WY-Archive · 本地与 Obsidian 目录设置</title>
+  <meta name="description" content="WY-Archive 网页永久档案馆本地存储目录设置、Obsidian 资料库直连与最近封存记录。" />
+  <link rel="stylesheet" href="./workspace.css" />
+</head>
+<body>
+  <header class="top-toolbar">
+    <div class="toolbar-inner">
+      <div class="brand-group">
+        <img src="../icons/icon-48.png" alt="WY-Archive" class="brand-icon" />
+        <h1 class="brand-title">WY-Archive</h1>
+        <span class="version-tag">V0.1 极速版</span>
+      </div>
+      <div class="shortcut-hint">
+        点击浏览器右上角图标即刻保存 · 快捷键 <span class="kbd">⌘/Alt + Shift + S</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace-main">
+    <div class="notice-banner" id="restricted-notice" role="status">
+      浏览器系统内置页面（如 <code>chrome://</code> 或应用商店页面）受 Chrome 安全限制无法注入抓取。请切换到任意普通网页（如公众号、知乎、GitHub、博客文章）再点击图标即可立即封存。
+    </div>
+
+    <section class="section-card" aria-labelledby="storage-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="storage-heading">本地与 Obsidian 资料库存储位置</h2>
+          <p class="section-desc">
+            默认无需任何配置即可归档到下载文件夹；你也可以一键直连 Obsidian 知识库目录，方便自己阅读与 AI Agent 直接检索复用。
+          </p>
+        </div>
+        <div class="status-pill" id="folder-status-pill" data-mode="downloads">
+          <span class="status-dot"></span>
+          <span id="folder-status-text">默认下载归档模式</span>
+        </div>
+      </div>
+
+      <div class="directory-controls">
+        <button type="button" class="btn btn-primary" id="pick-directory-btn">
+          选择本地 / Obsidian 文件夹…
+        </button>
+        <button type="button" class="btn btn-warning" id="reauth-directory-btn" style="display: none;">
+          恢复文件夹写入权限
+        </button>
+        <button type="button" class="btn btn-secondary" id="reset-directory-btn" style="display: none;">
+          切回默认下载目录
+        </button>
+      </div>
+
+      <div class="subfolder-row" id="downloads-subfolder-row">
+        <label class="subfolder-label" for="subfolder-input">
+          未绑定自定义目录时，在系统「下载」文件夹内自动创建的归档总目录名：
+        </label>
+        <div class="subfolder-input-group">
+          <input type="text" class="apple-input" id="subfolder-input" value="WY-Archive" maxlength="40" />
+          <button type="button" class="btn btn-secondary" id="save-subfolder-btn">保存</button>
+        </div>
+      </div>
+
+      <div class="structure-preview" aria-label="落盘文件结构示例">
+        <div>每次点击图标自动生成的「人机双友好」目录结构：</div>
+        <div>└── 2026-12-27_网页文章标题/</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;├── 网页文章标题.md &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Obsidian 与 AI Agent 专用（干净正文 + 元数据属性头）</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;├── 网页文章标题.snapshot.html &nbsp;# 100% 离线原貌网页（保留原排版与图文，文字自由选中复制）</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;└── assets/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 独立高清附图文件夹（Obsidian 直接看图，不污染 AI 上下文）</div>
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="history-heading">
+      <div class="list-toolbar">
+        <div>
+          <h2 class="section-title" id="history-heading">最近封存记录</h2>
+          <p class="section-desc">记录你在本机封存过的网页摘要（清空记录不会删除已保存在硬盘上的文件）。</p>
+        </div>
+        <div class="subfolder-input-group">
+          <input
+            type="search"
+            class="apple-input search-input"
+            id="history-search-input"
+            placeholder="筛选标题、标签、备注或站点…"
+          />
+          <button type="button" class="btn btn-secondary" id="clear-history-btn">清空记录</button>
+        </div>
+      </div>
+
+      <div class="captures-list" id="captures-list">
+        <div class="empty-state" id="empty-history-state">
+          还没有封存记录。打开任意网页点击浏览器右上角 <strong>WY-Archive</strong> 图标即可立即体验。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../core/utils.js"></script>
+  <script src="../core/idb-storage.js"></script>
+  <script src="./workspace.js"></script>
+</body>
+</html>
